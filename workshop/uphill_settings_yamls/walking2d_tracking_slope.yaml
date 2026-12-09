@@ -1,0 +1,74 @@
+# Paths are relative to the repository root.
+collocation:
+  name: walking_2d_tracking_slope
+  description: Track an uphill treadmill stride from MRI Gait participant P02, trial 3.
+
+  settings:
+    model: examples/models/2d_uphill/mri_gait2d.yaml
+    nnodes: 51
+    discretization:
+      type: euler
+      args:
+        weight: 10
+    output:
+      file: examples/_results/tracking_slope/walking_full.pkl
+    tol: 1e-3
+    acceptable_tol: 1e-3
+    acceptable_dual_inf_tol: 1e-2
+    constr_viol_tol: 1e-3
+    max_iter: 5000
+    ipopt_options:
+      nlp_scaling_obj_target_gradient: 10000.0
+
+  tracking_data:
+    trc_file: example_data/uphill_walking.trc
+    grf_file: example_data/uphill_walking_grf.mot
+    ik_file: example_data/uphill_walking_ik.mot
+    segment_gait_cycle: true
+    gait_cycle: full
+    grf_channel_right: ground_force_vy
+    grf_channel_left: 1_ground_force_vy
+    slope_deg: 4.57
+    marker_frame: global
+    grf_frame: global
+    ik_frame: global
+    treadmill_speed: 1.3
+
+  objectives:
+    - name: track_markers
+      weight: 100
+      args:
+        markers: [RASI, LASI, RKNE, LKNE, RANK, LANK, RHEE, LHEE, RTOE, LTOE]
+        2d: true
+    - name: track_angles
+      weight: 1
+      args:
+        exclude: [pelvis_tx, pelvis_ty, pelvis_tilt]
+    - name: track_grf
+      weight: 1e-3
+      args:
+        grfs: [ground_force_vx, ground_force_vy, 1_ground_force_vx, 1_ground_force_vy]
+        foot_bodies: [foot_r, foot_l]
+        2d: true
+    - name: effort_term
+      weight: 1e3
+      args:
+        exponent: 3
+    - name: jerk_term
+      weight: 2e-2
+
+  constraints:
+    - name: dynamics
+    - name: periodicity
+      args:
+        symmetry: false
+        exclude: [0]  # q_pelvis_tx advances up the slope.
+
+  initial_guess:
+    type: from_file
+    file: examples/_results/tracking_slope/standing.pkl
+
+  bounds:
+    start_at_origin: false
+    dur: [1.05, 1.35]
+    speed: 1.3

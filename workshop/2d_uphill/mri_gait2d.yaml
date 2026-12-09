@@ -1,0 +1,9 @@
+model:
+  name: mri_gait2d.xml
+  additional_parameters:
+    ground_contact:
+      replace_existing: true
+      file: ground_contact.xml
+    actuators:
+      replace_existing: true
+      file: mri_gait2d_actuators.xml

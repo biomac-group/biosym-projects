@@ -1,0 +1,34 @@
+# Paths are relative to the repository root.
+collocation:
+  name: standing_2d_slope_initialization
+  description: Solve level-ground standing with the P02 model used for uphill walking.
+
+  settings:
+    model: examples/models/2d_uphill/mri_gait2d.yaml
+    nnodes: 1
+    output:
+      file: examples/_results/tracking_slope/standing.pkl
+    tol: 1e-5
+    acceptable_tol: 1e-4
+    acceptable_constr_viol_tol: 1e-4
+    constr_viol_tol: 1e-5
+    max_iter: 1500
+
+  objectives:
+    - name: effort_term
+      weight: 1
+      args:
+        exponent: 2
+
+  constraints:
+    - name: dynamics
+
+  initial_guess:
+    type: pose
+    pose:
+      pelvis_ty: 0.873352760740651  # Absolute height of the hip midpoint.
+      knee_angle_r: 0.05
+      knee_angle_l: 0.05
+
+  bounds:
+    start_at_origin: true

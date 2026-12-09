@@ -1,0 +1,65 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="mri_gait2d_reduced">
+  <!-- Reduced seven-body model of MRI gait participant P02.
+  Seven bodies and nine coordinates; no lumbar body or lumbar joint is present.
+  Upper-body inertia is merged into the pelvis. Patellae are welded to femurs
+  at the reference pose. Each talus, calcaneus, and toe assembly forms one foot.
+  The knees rotate about fixed hinge centres.
+  Mass, reference-pose COM/inertia, and the ten tracked marker locations
+  are retained. Four vis_ sites show heel/toe endpoints.
+  Muscle actuation is defined in mri_gait2d_actuators.xml and contact in ground_contact.xml.
+  Coordinate names and signs follow the tracking data; pelvis_ty is absolute.
+  The pelvis frame is centred between the hips, so no extra lumbar point is drawn.
+  pelvis_tx and pelvis_ty locate that hip midpoint. The reference hip height is 0.86335 m. -->
+  <compiler angle="radian" inertiafromgeom="false" />
+  <option gravity="0 -9.81 0" />
+  <worldbody>
+    <body name="pelvis" pos="0 0 0">
+      <inertial pos="-0.05864395452780439 0.3023184169681001 0" mass="42.75143964475439" fullinertia="3.071052060672858 1.317701651580218 2.785884552274095 0.2090734576829719 0 0" />
+      <joint name="pelvis_tx" type="slide" axis="1 0 0" limited="true" range="-5 5" damping="0" stiffness="0" armature="0" />
+      <joint name="pelvis_ty" type="slide" axis="0 1 0" limited="true" range="-1 2" damping="0" stiffness="0" armature="0" />
+      <joint name="pelvis_tilt" type="hinge" axis="0 0 1" limited="true" range="-3.1415926536 3.1415926536" damping="0" stiffness="0" armature="0" />
+      <body name="femur_r" pos="0 0 0.084776739142172" quat="1 0 0 0">
+        <inertial pos="0.0003674255242883606 -0.1822732528447671 0" mass="9.239285714061714" fullinertia="0.1532329026412911 0.04026714726667228 0.153406666492306 0.0008009432271224515 0 0" />
+        <joint name="hip_flexion_r" type="hinge" axis="0 0 1" limited="true" range="-0.52359878 2.0943951" damping="0" stiffness="0" armature="0" />
+        <body name="tibia_r" pos="-0.008647928675913005 -0.433147138881744 -0.002980433678474989" quat="1 0 0 0">
+          <inertial pos="0.009013044975795331 -0.2046159826776823 0.001654601108965939" mass="4.121643992745975" fullinertia="0.06990397315435438 0.007039634432530667 0.06990397315435438 0 0 0" />
+          <joint name="knee_angle_r" type="hinge" axis="0 0 -1" limited="true" range="0 2.0944" damping="0" stiffness="0" armature="0" />
+          <body name="foot_r" pos="-0.002128558843204675 -0.4428959021446423 0.001654601108965939" quat="1 0 0 0">
+            <inertial pos="0.07850295823291471 -0.01162213528887851 0.005953657309719446" mass="1.938350470815102" fullinertia="0.003892293324813788 0.01211712473738596 0.01225312680772781 0.0008506966392533422 0.0003819667302443873 -9.598524849770462e-05" />
+            <joint name="ankle_angle_r" type="hinge" axis="0 0 1" limited="true" range="-0.6981317 0.52359878" damping="0" stiffness="0" armature="0" />
+            <site name="RHEE" pos="-0.07917616825089108 -0.01959010292455397 0.001461631462785107" size="0.004" rgba="1 0 0 1" />
+            <site name="RTOE" pos="0.1491366975161785 -0.01157324850976828 0.006868253572308122" size="0.004" rgba="1 0 0 1" />
+            <site name="vis_heel_r" pos="-0.03302298932662401 -0.057112267026055 0.008251767429840004" size="0.003" rgba="0 0 0 1" />
+            <site name="vis_toe_r" pos="0.221371010673376 -0.057112267026055 0.008251767429840004" size="0.003" rgba="0 0 0 1" />
+          </body>
+          <site name="RANK" pos="-0.01372579420515718 -0.4267683850401291 0.05828440436715973" size="0.004" rgba="1 0 0 1" />
+        </body>
+        <site name="RKNE" pos="-0.002038535392301352 -0.4278849961429989 0.05412258929753107" size="0.004" rgba="1 0 0 1" />
+      </body>
+      <body name="femur_l" pos="0 0 -0.084776739142172" quat="1 0 0 0">
+        <inertial pos="0.0003674255242883606 -0.1822732528447671 0" mass="9.239285714061714" fullinertia="0.1532329026412911 0.04026714726667228 0.153406666492306 0.0008009432271224515 0 0" />
+        <joint name="hip_flexion_l" type="hinge" axis="0 0 1" limited="true" range="-0.52359878 2.0943951" damping="0" stiffness="0" armature="0" />
+        <body name="tibia_l" pos="-0.008647928675913005 -0.433147138881744 0.002980433678474989" quat="1 0 0 0">
+          <inertial pos="0.009013044975795331 -0.2046159826776823 -0.001654601108965939" mass="4.121643992745975" fullinertia="0.06990397315435438 0.007039634432530667 0.06990397315435438 0 0 0" />
+          <joint name="knee_angle_l" type="hinge" axis="0 0 -1" limited="true" range="0 2.0944" damping="0" stiffness="0" armature="0" />
+          <body name="foot_l" pos="-0.002128558843204675 -0.4428959021446423 -0.001654601108965939" quat="1 0 0 0">
+            <inertial pos="0.07850295823291471 -0.01162213528887851 -0.005953657309719446" mass="1.938350470815102" fullinertia="0.003892293324813788 0.01211712473738596 0.01225312680772781 0.0008506966392533422 -0.0003819667302443873 9.598524849770462e-05" />
+            <joint name="ankle_angle_l" type="hinge" axis="0 0 1" limited="true" range="-0.6981317 0.52359878" damping="0" stiffness="0" armature="0" />
+            <site name="LHEE" pos="-0.07929212735592608 -0.0192583062885546 -0.001835024139936484" size="0.004" rgba="1 0 0 1" />
+            <site name="LTOE" pos="0.1490224950367081 -0.01173300303868608 -0.006564498661653512" size="0.004" rgba="1 0 0 1" />
+            <site name="vis_heel_l" pos="-0.03302298932662401 -0.057112267026055 -0.008251767429840004" size="0.003" rgba="0 0 0 1" />
+            <site name="vis_toe_l" pos="0.219791010673376 -0.057112267026055 -0.008251767429840004" size="0.003" rgba="0 0 0 1" />
+          </body>
+          <site name="LANK" pos="-0.01317023829702567 -0.4273263148463485 -0.05787302769821501" size="0.004" rgba="1 0 0 1" />
+        </body>
+        <site name="LKNE" pos="-0.002545133726549395 -0.4282105334620973 -0.05557382585753333" size="0.004" rgba="1 0 0 1" />
+      </body>
+      <site name="RASI" pos="0.07211188949792927 0.08010666811803113 0.1309426230479992" size="0.004" rgba="1 0 0 1" />
+      <site name="LASI" pos="0.07195086661646988 0.07947302044010585 -0.1316227821297293" size="0.004" rgba="1 0 0 1" />
+    </body>
+  </worldbody>
+  <keyframe>
+    <key name="reference" qpos="-0.06088084188375641 0.8633527607406509 0 0 0 0 0 0 0" />
+  </keyframe>
+</mujoco>

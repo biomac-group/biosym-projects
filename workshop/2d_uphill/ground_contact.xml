@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ground_contact_model force_law="springdamper">
+  <default>
+    <contact_point k="100" b="0.75" mu="1"/>
+  </default>
+  <!-- Heel and toe offsets use the ankle-based foot frames of mri_gait2d.xml.
+       They match that model's vis_heel and vis_toe visualization sites. -->
+  <contact_point name="heel_r" body="foot_r" pos="-0.03302298932662401 -0.057112267026055 0.008251767429840004"/>
+  <contact_point name="toe_r" body="foot_r" pos="0.221371010673376 -0.057112267026055 0.008251767429840004"/>
+  <contact_point name="heel_l" body="foot_l" pos="-0.03302298932662401 -0.057112267026055 -0.008251767429840004"/>
+  <contact_point name="toe_l" body="foot_l" pos="0.219791010673376 -0.057112267026055 -0.008251767429840004"/>
+</ground_contact_model>
