@@ -28,6 +28,12 @@ vendored into any of them.
   reference data and baselines in the biosym versions of its Figures 1, 3 and 4. `python 3d_simulations/run.py 1.2`
   runs one simulation, see `3d_simulations/README.md`.
 
+- **[`large_models/`](large_models/)** -- predictive walking at 1.3 m/s with two large MuJoCo musculoskeletal models,
+  MS-Human-700 (700 muscles; Zuo et al., ICRA 2024) and MyoFullBody (416 muscles; MyoHub myo_sim), with the effort objective
+  and the learned state prior of `3d_simulations`. The MJCFs are converted by `large_models/scripts/make_model.py MODEL`
+  (muscle paths fitted to MuJoCo's tendons, checked against MuJoCo); needs the biosym branch `mujoco-ms-human`. See
+  `large_models/README.md` and `large_models/MISSING.md`.
+
 - **[`imu_uncertainty/`](imu_uncertainty/)** -- learned, state-dependent IMU measurement uncertainty and a learned
   pose prior for IMU-driven optimal-control gait estimation, built on `dorschky2019`. See `imu_uncertainty/README.md`.
  
