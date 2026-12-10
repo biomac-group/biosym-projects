@@ -1,13 +1,13 @@
-# Paths are relative to the repository root.
+# Paths are relative to the workshop directory.
 collocation:
   name: standing_2d_slope_initialization
   description: Solve level-ground standing with the P02 model used for uphill walking.
 
   settings:
-    model: examples/models/2d_uphill/mri_gait2d.yaml
+    model: 2d_uphill/mri_gait2d.yaml
     nnodes: 1
     output:
-      file: examples/_results/tracking_slope/standing.pkl
+      file: _results/tracking_slope/standing.pkl
     tol: 1e-5
     acceptable_tol: 1e-4
     acceptable_constr_viol_tol: 1e-4

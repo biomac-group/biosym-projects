@@ -1,17 +1,17 @@
-# Paths are relative to the repository root.
+# Paths are relative to the workshop directory.
 collocation:
   name: walking_2d_tracking_slope
   description: Track an uphill treadmill stride from MRI Gait participant P02, trial 3.
 
   settings:
-    model: examples/models/2d_uphill/mri_gait2d.yaml
+    model: 2d_uphill/mri_gait2d.yaml
     nnodes: 51
     discretization:
       type: euler
       args:
         weight: 10
     output:
-      file: examples/_results/tracking_slope/walking_full.pkl
+      file: _results/tracking_slope/walking_full.pkl
     tol: 1e-3
     acceptable_tol: 1e-3
     acceptable_dual_inf_tol: 1e-2
@@ -21,9 +21,9 @@ collocation:
       nlp_scaling_obj_target_gradient: 10000.0
 
   tracking_data:
-    trc_file: example_data/uphill_walking.trc
-    grf_file: example_data/uphill_walking_grf.mot
-    ik_file: example_data/uphill_walking_ik.mot
+    trc_file: uphill_settings_yamls/uphill_walking.trc
+    grf_file: uphill_settings_yamls/uphill_walking_grf.mot
+    ik_file: uphill_settings_yamls/uphill_walking_ik.mot
     segment_gait_cycle: true
     gait_cycle: full
     grf_channel_right: ground_force_vy
@@ -66,7 +66,7 @@ collocation:
 
   initial_guess:
     type: from_file
-    file: examples/_results/tracking_slope/standing.pkl
+    file: _results/tracking_slope/standing.pkl
 
   bounds:
     start_at_origin: false
