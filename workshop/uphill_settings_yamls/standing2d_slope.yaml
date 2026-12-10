@@ -7,7 +7,7 @@ collocation:
     model: 2d_uphill/mri_gait2d.yaml
     nnodes: 1
     output:
-      file: _results/tracking_slope/standing.pkl
+      file: data/standing2d.pkl
     tol: 1e-5
     acceptable_tol: 1e-4
     acceptable_constr_viol_tol: 1e-4

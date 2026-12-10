@@ -11,7 +11,7 @@ collocation:
       args:
         weight: 10
     output:
-      file: _results/tracking_slope/walking_full.pkl
+      file: data/walking_full.pkl
     tol: 1e-3
     acceptable_tol: 1e-3
     acceptable_dual_inf_tol: 1e-2
@@ -66,7 +66,7 @@ collocation:
 
   initial_guess:
     type: from_file
-    file: _results/tracking_slope/standing.pkl
+    file: data/standing2d.pkl
 
   bounds:
     start_at_origin: false
